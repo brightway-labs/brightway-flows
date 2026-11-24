@@ -3,6 +3,10 @@
 Two pages, and neither needs a database: the expectations and their recorded
 statuses are files in the checkout, so this section renders on a machine that
 has never run a build, as the documentation does.
+
+An application started with a register (`views.reported_findings`) links to
+it from both: the index to its findings, and a file to the findings that name
+it.
 """
 
 from __future__ import annotations
@@ -12,6 +16,7 @@ from pathlib import Path
 from flask import Blueprint, abort, current_app, render_template, request
 
 from brightway_flows.webapps.app.queries import expectations
+from brightway_flows.webapps.app.queries import reported_findings as reported_queries
 from brightway_flows.webapps.app.queries.common import Page, clamp_page
 
 blueprint = Blueprint("expectations", __name__, url_prefix="/expectations")
@@ -19,6 +24,10 @@ blueprint = Blueprint("expectations", __name__, url_prefix="/expectations")
 
 def _root() -> Path:
     return Path(current_app.config["CONSENSUS_EXPECTATIONS_PATH"])
+
+
+def _registers() -> reported_queries.Registers:
+    return reported_queries.load_registers(current_app.config["CONSENSUS_REGISTERS"])
 
 
 def _missing(root: Path):
@@ -62,6 +71,7 @@ def index():
         meanings=expectations.STATE_MEANINGS,
         sources=loaded.lists,
         recorded=loaded.recorded,
+        registers=_registers(),
     )
 
 
@@ -79,4 +89,5 @@ def detail(file_id: str):
         file=file,
         recorded=loaded.recorded,
         meanings=expectations.STATE_MEANINGS,
+        reported=_registers().citing(file.id),
     )

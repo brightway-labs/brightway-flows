@@ -1,0 +1,146 @@
+{#
+  One reported finding.
+
+  What was found, the measurement, whose it is -- in the reporter's words and
+  in that order.  What this list says about it comes last and is read from
+  `expectations/`, not from the register: a register may name the file that
+  states its expectation, and whether the expectation holds is the file's to say.
+#}
+{% extends "layout.html" %}
+{% import "partials/expectation_state.html" as s %}
+{% set page_title = finding.title %}
+{% set active_section = "expectations" %}
+
+{% block content %}
+<header class="page__header">
+  <p class="muted">
+    <a href="{{ url_for('expectations.index') }}">Expectations</a> /
+    <a href="{{ url_for('reported.index') }}">Reported findings</a> / {{ register.title }}
+  </p>
+  <h1>{{ finding.title }}{% if finding.withdrawn %} <span class="tag tag--info">withdrawn</span>{% endif %}</h1>
+  <p class="page__lede">{{ finding.summary }}</p>
+  {% if finding.withdrawn %}
+  <div class="notice notice--warn">
+    <p class="notice__title">This finding was withdrawn</p>
+    <p>{{ finding.withdrawn }}</p>
+  </div>
+  {% endif %}
+</header>
+
+<section class="section">
+  <div class="section__header"><h2>What was measured</h2></div>
+  <p>{{ finding.detail }}</p>
+  <dl class="facts">
+    <dt>Source lists</dt>
+    <dd>{{ finding.sources | join(", ") }}</dd>
+    <dt>Reported</dt>
+    <dd>
+      {{ finding.reported_on.isoformat() }}
+      {% if finding.reported_by %}by {{ finding.reported_by }}
+      {% else %}<span class="muted">— by whom was not recorded</span>{% endif %}
+    </dd>
+    {% if finding.kinds %}
+    <dt>One of</dt>
+    <dd>
+      {% for slug in finding.kinds %}
+      <div><a href="{{ url_for('docs.page', page=slug) }}">{{ slug }}</a></div>
+      {% endfor %}
+    </dd>
+    {% endif %}
+    <dt>Whose it is</dt>
+    <dd>{{ finding.disposition }}</dd>
+    {% if finding.next_step %}
+    <dt>Next</dt>
+    <dd>{{ finding.next_step }}</dd>
+    {% endif %}
+  </dl>
+</section>
+
+<section class="section">
+  <div class="section__header"><h2>Evidence</h2></div>
+  <dl class="facts">
+    {% for evidence in finding.evidence %}
+    <dt>
+      {% if evidence.snapshot %}
+      <a href="{{ url_for('reported.snapshot', snapshot_id=evidence.snapshot) }}">{{ evidence.label }}</a>
+      {% else %}
+      <a href="{{ evidence.url }}" rel="noopener">{{ evidence.label }}</a>
+      {% endif %}
+    </dt>
+    <dd>
+      {% if evidence.snapshot %}
+      Kept beside the register and checked against its recorded digest each time
+      it is opened. Measured on {{ snapshots[evidence.snapshot].measured_on }}.
+      {% endif %}
+      {{ evidence.note }}
+    </dd>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="section">
+  <div class="section__header"><h2>Evidence still needed</h2></div>
+  {% if finding.evidence_needed %}
+  <dl class="facts">
+    {% for gap in finding.evidence_needed %}
+    <dt><span class="tag tag--review">{{ gap.value }}</span></dt>
+    <dd>{{ gap_meanings[gap] }}</dd>
+    {% endfor %}
+  </dl>
+  {% else %}
+  <p class="muted">
+    None listed. That is not a statement that the finding is complete: nobody has
+    recorded what it lacks.
+  </p>
+  {% endif %}
+</section>
+
+{% if history %}
+<section class="section">
+  <div class="section__header"><h2>History</h2></div>
+  <dl class="facts">
+    {% for event in history %}
+    <dt class="mono">{{ event.on.isoformat() }}</dt>
+    <dd>
+      {% if event.url %}<a href="{{ event.url }}" rel="noopener">{{ event.what }}</a>
+      {% else %}{{ event.what }}{% endif %}
+      {% if event.by %}<span class="muted">— {{ event.by }}</span>{% endif %}
+    </dd>
+    {% endfor %}
+  </dl>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="section__header"><h2>In this list</h2></div>
+  {% if finding.raised %}
+  <dl class="facts">
+    {% if finding.issues %}
+    <dt>Raised as</dt>
+    <dd>
+      {% for issue in finding.issues %}
+      <a class="mono" href="{{ repository_url }}/issues/{{ issue }}">#{{ issue }}</a>
+      {% endfor %}
+    </dd>
+    {% endif %}
+    {% for name, found in stated %}
+    <dt>Stated in</dt>
+    <dd>
+      {% if found %}
+      <a class="mono" href="{{ url_for('expectations.detail', file_id=name) }}">expectations/{{ found.filename }}</a>
+      {{ s.badge(found.state, meanings) }}
+      {% else %}
+      <span class="mono">expectations/{{ name }}.json</span>
+      <span class="muted">— not in this checkout</span>
+      {% endif %}
+    </dd>
+    {% endfor %}
+  </dl>
+  {% else %}
+  <p class="muted">
+    Nothing: no issue has been raised for it and no expectations file says
+    anything about it.
+  </p>
+  {% endif %}
+</section>
+{% endblock %}

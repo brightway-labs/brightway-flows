@@ -1,0 +1,89 @@
+{#
+  The findings of every register this application was started with.
+
+  One table per register, under the register's own title, because a register is
+  somebody's: whose finding it is to act on is the column a reader came for, and
+  it only means something beside the name of who wrote it.
+#}
+{% extends "layout.html" %}
+{% import "partials/table.html" as t %}
+{% set page_title = "Reported findings" %}
+{% set active_section = "expectations" %}
+
+{% block content %}
+<header class="page__header">
+  <p class="muted"><a href="{{ url_for('expectations.index') }}">Expectations</a></p>
+  <h1>Reported findings</h1>
+  <p class="page__lede">
+    What users of the list found while matching their own data against it, with
+    the measurement behind each. These are kept by whoever reported them, not by
+    this project. A finding that became an issue or an expectation here says so;
+    the rest are the reporter's to act on, or a question not yet asked.
+  </p>
+</header>
+
+<form class="filters" method="get" action="{{ url_for('reported.index') }}">
+  <div class="filters__search">
+    <label class="visually-hidden" for="q">Search</label>
+    <input id="q" name="q" type="search" value="{{ query }}"
+           placeholder="A substance, a list, or whose it is…" data-search>
+    <button class="button" type="submit">Search</button>
+    {{ t.reset('reported.index') }}
+  </div>
+  <div class="filters__selects">
+    {{ t.select("needs", "Evidence needed", gap, gaps) }}
+  </div>
+</form>
+
+{% for register, findings in registers %}
+<section class="section">
+  <div class="section__header">
+    <h2>{{ register.title }}</h2>
+    <span class="muted">{{ findings | length }} of {{ register.findings | length }}</span>
+  </div>
+  {% if findings %}
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Finding</th>
+          <th scope="col">Source lists</th>
+          <th scope="col">Whose it is</th>
+          <th scope="col">Here</th>
+          <th scope="col">Reported</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for finding in findings %}
+        <tr>
+          <td>
+            <a href="{{ url_for('reported.detail', finding_id=finding.id) }}">{{ finding.title }}</a>
+            {% if finding.withdrawn %}<span class="tag tag--info">withdrawn</span>{% endif %}
+            <div class="muted">{{ finding.summary }}</div>
+          </td>
+          <td>{{ finding.sources | join(", ") }}</td>
+          <td>{{ finding.disposition }}</td>
+          <td>
+            {% for issue in finding.issues %}
+            <a class="mono" href="{{ repository_url }}/issues/{{ issue }}">#{{ issue }}</a>
+            {% endfor %}
+            {% for name in finding.expectations %}
+            <div><a class="mono" href="{{ url_for('expectations.detail', file_id=name) }}">{{ name }}</a></div>
+            {% endfor %}
+            {% if not finding.raised %}<span class="muted">not raised</span>{% endif %}
+          </td>
+          <td>
+            {{ finding.reported_on.isoformat() }}
+            <div class="muted">{{ finding.reported_by or "reporter not recorded" }}</div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  {{ t.nothing_matches("No finding in this register matches the search.") }}
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

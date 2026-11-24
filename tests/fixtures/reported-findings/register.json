@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "title": "An example register",
+  "findings": [
+    {
+      "id": "examplium-ion",
+      "title": "List A's Examplium ion is published beside List B's Examplium(2+)",
+      "summary": "Three List A rows named Examplium ion reach a new flow, although List B already publishes the substance.",
+      "detail": "Measured on a test release: 3 rows, in air and water.",
+      "sources": [
+        "List A",
+        "List B"
+      ],
+      "reported_by": null,
+      "reported_on": "2026-01-01",
+      "disposition": "Ours to fix",
+      "evidence": [
+        {
+          "label": "The three rows",
+          "snapshot": "examplium-ion"
+        }
+      ],
+      "evidence_needed": [
+        "review"
+      ],
+      "kinds": [
+        "findings/units"
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "examplium-ion",
+      "title": "List A Examplium ion rows",
+      "filename": "examplium-ion.json",
+      "sha256": "4070cc86d7a109fbfa7b33bdf69c50f76567a144fca5ddd1c5e862ad2fc96443",
+      "measured_on": "a test release"
+    }
+  ]
+}

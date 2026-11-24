@@ -65,6 +65,7 @@ from brightway_flows.webapps.app.views import (
     overview,
     particles,
     queue,
+    reported_findings,
     scores,
     search,
     substances,
@@ -103,6 +104,7 @@ def create_app(
     expectations_path: Path | None = None,
     release_path: Path | None = None,
     local: bool | None = None,
+    register_paths: tuple[Path, ...] | None = None,
 ) -> Flask:
     """Build the application.
 
@@ -120,8 +122,10 @@ def create_app(
 
     *docs_path* defaults to the `docs/` tree of the checkout this package is
     running from and *expectations_path* to the checkout's `expectations/`.
-    Everything is a parameter so a test can point an app at a fixture without
-    setting an environment variable.
+    *register_paths* defaults to the paths in `BRIGHTWAY_FLOWS_REGISTERS`,
+    separated as `PATH` is, and to none: a register belongs to whoever reported
+    its findings, and this package ships none.  Everything is a parameter so a
+    test can point an app at a fixture without setting an environment variable.
 
     A missing database is a page, not a start-up failure, because the app is
     how you find out that the pipeline has not been run; the same is true of a
@@ -195,12 +199,19 @@ def create_app(
         or os.environ.get("BRIGHTWAY_FLOWS_EXPECTATIONS_DIR")
         or EXPECTATIONS_DIR
     )
+    app.config["CONSENSUS_REGISTERS"] = tuple(
+        Path(path) for path in (
+            register_paths if register_paths is not None
+            else filter(None, os.environ.get("BRIGHTWAY_FLOWS_REGISTERS", "").split(os.pathsep))
+        )
+    )
 
     app.teardown_appcontext(db.close_connection)
     filters.register(app)
     for section in (overview, flows, substances, agrochemicals, land, water,
-                    particles, elements, factors, scores, checks, queue, expectations, merge, changes,
-                    contexts, docs, browse, download, about, search, home):
+                    particles, elements, factors, scores, checks, queue, expectations,
+                    reported_findings, merge, changes, contexts, docs, browse, download, about,
+                    search, home):
         app.register_blueprint(section.blueprint)
     # The flow-object pages answer to their old `/substances` addresses too.
     # See `views.substances.legacy_blueprint` for why.
