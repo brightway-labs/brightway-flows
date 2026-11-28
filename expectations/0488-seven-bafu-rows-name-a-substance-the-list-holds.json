@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "description": "Seven BAFU 2026 v1 rows ship no registry number and name, under an ordinary second name, a substance EF 3.1 ships with its number; each still publishes a second, empty copy in release 1.2.0. Four are among the rows #103 left unfixed (`N-octane`, `Hexamethylene diamine`, `Kerosene`, `Chrysotile`); it closed with the repository's move on 22 September 2026 after nineteen rows were fixed; three were never listed there (`Ethane, 1,1,2-trifluoro-, HFC-143`, `Propane, 1,1,1,3,3-pentafluoro-, HFC-245fa`, `Octene (mixture of isomers)`). For four, EF 3.1's own synonyms include BAFU's spelling, which the merge refuses against a numbered substance by design; for three, AGRIBALYSE or Stepwise ship the same spelling with its number. The fix writes the number on each row, as #103 did for nineteen rows and #471 for one.",
+  "expectations": [
+    {
+      "id": "0488-bafu-n-octane-reaches-octane",
+      "issue": 488,
+      "title": "BAFU's `N-octane` lands on Octane",
+      "subject": {
+        "kind": "source_row",
+        "list": "bafu",
+        "cas": "111-65-9"
+      },
+      "expect": {
+        "outcome": "matched",
+        "basis": "cas",
+        "target_name": "Octane",
+        "row_count": 1
+      },
+      "comment": "BAFU row f007b217, emissions to air / unspecified, kg, ships no registry number. In release 1.2.0 it reaches f82507b2, a flow the list made itself (`bafu algorithm addition`), with no number, beside the `Octane` EF 3.1 ships under 111-65-9. EF 3.1's own record and PubChem CID 356 list `n-octane`. Upstream's 0396 states the same row by name, as pending; this claim states it by the number the fix writes, so the two can be read side by side. Selected by the number the fix states and not by name, for the reason 0512 gives. No other BAFU row reaches a flow carrying this number in 1.2.0, so the count is one."
+    },
+    {
+      "id": "0488-bafu-hexamethylene-diamine-reaches-hexamethylenediamine",
+      "issue": 488,
+      "title": "BAFU's `Hexamethylene diamine` lands on Hexamethylenediamine",
+      "subject": {
+        "kind": "source_row",
+        "list": "bafu",
+        "cas": "124-09-4"
+      },
+      "expect": {
+        "outcome": "matched",
+        "basis": "cas",
+        "target_name": "Hexamethylenediamine",
+        "row_count": 1
+      },
+      "comment": "BAFU row 6ed84a07, emissions to air / unspecified, kg, ships no registry number. In release 1.2.0 it reaches 367f4a09, a flow the list made itself (`bafu algorithm addition`), with no number, beside the `Hexamethylenediamine` EF 3.1 ships under 124-09-4. EF 3.1 ships `Hexamethylene Diamine` as a synonym of its 124-09-4 flow, and PubChem CID 16402 lists it. Selected by the number the fix states and not by name, for the reason 0512 gives. No other BAFU row reaches a flow carrying this number in 1.2.0, so the count is one."
+    },
+    {
+      "id": "0488-bafu-kerosene-reaches-kerosine-hydrodesulfurized",
+      "issue": 488,
+      "title": "BAFU's `Kerosene` lands on Kerosine (petroleum), Hydrodesulfurized",
+      "subject": {
+        "kind": "source_row",
+        "list": "bafu",
+        "cas": "64742-81-0"
+      },
+      "expect": {
+        "outcome": "matched",
+        "basis": "cas",
+        "target_name": "Kerosine (petroleum), Hydrodesulfurized",
+        "row_count": 1
+      },
+      "comment": "BAFU row f1379e1a, emissions to air / high. pop., kg, ships no registry number. In release 1.2.0 it reaches 5645364c, a flow the list made itself (`bafu algorithm addition`), with no number, beside the `Kerosine (petroleum), Hydrodesulfurized` EF 3.1 ships under 64742-81-0. AGRIBALYSE 3.2 ships this exact spelling, `Kerosene`, with 64742-81-0, and that row reaches the same substance. #103 paired the row with 8008-20-6, `Kerosine (petroleum)`; the fix takes AGRIBALYSE's number instead, so that the two lists' `Kerosene` rows are one substance. In this compartment the two EF substances carry the same four factors in release 1.2.0, all of them zero, so the choice moves no score. Selected by the number the fix states and not by name, for the reason 0512 gives. No other BAFU row reaches a flow carrying this number in 1.2.0, so the count is one."
+    },
+    {
+      "id": "0488-bafu-chrysotile-reaches-asbestos-white",
+      "issue": 488,
+      "title": "BAFU's `Chrysotile` lands on Asbestos (white)",
+      "subject": {
+        "kind": "source_row",
+        "list": "bafu",
+        "cas": "12001-29-5"
+      },
+      "expect": {
+        "outcome": "matched",
+        "basis": "cas",
+        "target_name": "Asbestos (white)",
+        "row_count": 1
+      },
+      "comment": "BAFU row bf7396c6, resources / in ground, kg, ships no registry number. In release 1.2.0 it reaches bdb2fe29, a flow the list made itself (`bafu algorithm addition`), with no number, beside the `Asbestos (white)` EF 3.1 ships under 12001-29-5. EF 3.1 ships `Chrysotile` as a synonym of its 12001-29-5 flow; ecoinvent's `Chrysotile` row carries the same number; PubChem CID 25477 lists `CHRYSOTILE ASBESTOS`. Upstream's 0396 states the same row by name, as pending. Selected by the number the fix states and not by name, for the reason 0512 gives. No other BAFU row reaches a flow carrying this number in 1.2.0, so the count is one."
+    },
+    {
+      "id": "0488-bafu-hfc-143-reaches-112-trifluoroethane",
+      "issue": 488,
+      "title": "BAFU's `Ethane, 1,1,2-trifluoro-, HFC-143` lands on 1,1,2-Trifluoroethane",
+      "subject": {
+        "kind": "source_row",
+        "list": "bafu",
+        "cas": "430-66-0"
+      },
+      "expect": {
+        "outcome": "matched",
+        "basis": "cas",
+        "target_name": "1,1,2-Trifluoroethane",
+        "row_count": 1
+      },
+      "comment": "BAFU row cc055662, emissions to air / unspecified, kg, ships no registry number. In release 1.2.0 it reaches ca3d19a6, a flow the list made itself (`bafu algorithm addition`), with no number, beside the `1,1,2-Trifluoroethane` EF 3.1 ships under 430-66-0. AGRIBALYSE 3.2 and Stepwise 2006 ship this exact spelling with 430-66-0 and reach it; PubChem CID 9890 lists `HFC-143`. In 1.2.0 the minted flow carries GreenDelta's two climate factors and none of EF's. Selected by the number the fix states and not by name, for the reason 0512 gives. No other BAFU row reaches a flow carrying this number in 1.2.0, so the count is one."
+    },
+    {
+      "id": "0488-bafu-hfc-245fa-reaches-11133-pentafluoropropane",
+      "issue": 488,
+      "title": "BAFU's `Propane, 1,1,1,3,3-pentafluoro-, HFC-245fa` lands on 1,1,1,3,3-pentafluoropropane",
+      "subject": {
+        "kind": "source_row",
+        "list": "bafu",
+        "cas": "460-73-1"
+      },
+      "expect": {
+        "outcome": "matched",
+        "basis": "cas",
+        "target_name": "1,1,1,3,3-pentafluoropropane",
+        "row_count": 1
+      },
+      "comment": "BAFU row eb1dc75b, emissions to air / unspecified, kg, ships no registry number. In release 1.2.0 it reaches 1baabfd2, a flow the list made itself (`bafu algorithm addition`), with no number, beside the `1,1,1,3,3-pentafluoropropane` EF 3.1 ships under 460-73-1. AGRIBALYSE 3.2 and Stepwise 2006 ship this exact spelling with 460-73-1 and reach it; PubChem CID 68030 lists `HFC-245fa`. Selected by the number the fix states and not by name, for the reason 0512 gives. No other BAFU row reaches a flow carrying this number in 1.2.0, so the count is one."
+    },
+    {
+      "id": "0488-bafu-octene-mixture-reaches-octene",
+      "issue": 488,
+      "title": "BAFU's `Octene (mixture of isomers)` lands on Octene",
+      "subject": {
+        "kind": "source_row",
+        "list": "bafu",
+        "cas": "25377-83-7"
+      },
+      "expect": {
+        "outcome": "matched",
+        "basis": "cas",
+        "target_name": "Octene",
+        "row_count": 1
+      },
+      "comment": "BAFU row 50d05dce, emissions to air / unspecified, kg, ships no registry number. In release 1.2.0 it reaches 89ad0993, a flow the list made itself (`bafu algorithm addition`), with no number, beside the `Octene` EF 3.1 ships under 25377-83-7. EF 3.1's own record for 25377-83-7 lists `octene (mixture of isomers)`. 25377-83-7 is octene with the double bond's position unstated; 1-octene, 111-66-0, is a substance of its own in the list and is not this row. Selected by the number the fix states and not by name, for the reason 0512 gives. No other BAFU row reaches a flow carrying this number in 1.2.0, so the count is one."
+    }
+  ]
+}
