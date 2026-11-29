@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Manual corrections for BAFU 2026 v1 elementary flows, applied to the extracted records before anything reads them. Flows are matched on the field that names the substance where the correction is about the substance: BAFU has no per-flow identifier of its own, and it repeats a substance once per subcompartment, so a rule keyed on one row would go stale the moment a subcompartment is added.\n\nTwenty of these state a registry number BAFU left off a row whose substance this list already publishes (#103, and `P-cyanophenol` in #471). Each one is a substance under two ordinary names -- `Arsine` for hydrogen arsenide, `Methyl Mercaptan` for methanethiol -- where no pattern connects the spellings and no rule could derive one, so the number is what says they are the same thing. Two of them are ties a rule could not have broken even in principle: `1-Pentanol` reaches both pentan-1-ol and the isomer-unspecified `Pentanol`, and `Nitrogen Monoxide` reaches both nitric oxide and the NOx aggregate, which carry different characterisation factors. Writing the number moves the row onto `basis=cas` and off the name evidence entirely, which is the point: a number is the strongest thing a row can carry, and a wrong one is silent, so each comment names the substance it asserts and the copy the row minted without it.",
+  "description": "Manual corrections for BAFU 2026 v1 elementary flows, applied to the extracted records before anything reads them. Flows are matched on the field that names the substance where the correction is about the substance: BAFU has no per-flow identifier of its own, and it repeats a substance once per subcompartment, so a rule keyed on one row would go stale the moment a subcompartment is added.\n\nTwenty-seven of these state a registry number BAFU left off a row whose substance this list already publishes (#103, `P-cyanophenol` in #471, and seven more in #488). Each one is a substance under two ordinary names -- `Arsine` for hydrogen arsenide, `Methyl Mercaptan` for methanethiol -- where no pattern connects the spellings and no rule could derive one, so the number is what says they are the same thing. Two of them are ties a rule could not have broken even in principle: `1-Pentanol` reaches both pentan-1-ol and the isomer-unspecified `Pentanol`, and `Nitrogen Monoxide` reaches both nitric oxide and the NOx aggregate, which carry different characterisation factors. Writing the number moves the row onto `basis=cas` and off the name evidence entirely, which is the point: a number is the strongest thing a row can carry, and a wrong one is silent, so each comment names the substance it asserts and the copy the row minted without it.",
   "fixes": [
     {
       "match": {
@@ -638,6 +638,83 @@
         "1302-78-9"
       ],
       "comment": "Bentonite, the swelling clay mined for drilling mud and cat litter. The name is index-inverted -- `Clay, Bentonite` for bentonite clay -- and the merge's phrase rewriting does produce `bentonite clay`, which the list answers to as a synonym of `Bentonite`. It is refused there deliberately: an ordinary English phrase is exactly the shape a trade name takes, so the rewriting is not trusted against a substance carrying a number, and the identity is stated here instead. BAFU ships no registry number under this name and no sibling row carries one, so nothing upstream can supply it and the name is the only evidence there is. So the row minted fo-e1f70de7e76d7c89: a second substance with no registry number and no characterisation factors, sitting beside the `Bentonite` this list already publishes under 1302-78-9. Measured on the build of b03c940bae73 (run 58da3bd39637). With the number written the row matches on `basis=cas`, like every other BAFU row whose substance the vendor did number. (#103)"
+    },
+    {
+      "match": {
+        "name": "N-octane"
+      },
+      "field": "cas_numbers",
+      "original_value": null,
+      "new_value": [
+        "111-65-9"
+      ],
+      "comment": "`n-` is the straight chain, and n-octane is the octane this list publishes as `Octane`, from EF 3.1, under 111-65-9 in thirteen compartments. EF 3.1's own record for 111-65-9 lists `n-octane` among its synonyms, and PubChem's record (CID 356) lists it too. BAFU ships no number under this name and no sibling row carries one. Measured in release 1.2.0 (run 20261125T1721007573540000): the row reaches a flow the list made itself, `bafu algorithm addition`, with no registry number and no factors, beside EF's `Octane`, which carries 19 in emissions to air, unspecified. Expectation 0396 states this row as pending, with the reason that reading a number off the reference data's name indexes catches trade names; a number stated for one row and checked by a person is the route #103's nineteen took. (#103, #488)"
+    },
+    {
+      "match": {
+        "name": "Hexamethylene diamine"
+      },
+      "field": "cas_numbers",
+      "original_value": null,
+      "new_value": [
+        "124-09-4"
+      ],
+      "comment": "Hexamethylenediamine, hexane-1,6-diamine, is one substance; EF 3.1 publishes it under 124-09-4 and ships `Hexamethylene Diamine` among its synonyms, and PubChem's record for 124-09-4 (CID 16402) lists `HEXAMETHYLENE DIAMINE`. The synonym is refused against a numbered substance by design, so only the number joins them. Measured in release 1.2.0 (run 20261125T1721007573540000): the row reaches a flow the list made itself, `bafu algorithm addition`, with no registry number and no factors, beside the `Hexamethylenediamine` that carries 12 in emissions to air, unspecified. Listed in the 22 September comment on #103. (#103, #488)"
+    },
+    {
+      "match": {
+        "name": "Kerosene"
+      },
+      "field": "cas_numbers",
+      "original_value": null,
+      "new_value": [
+        "64742-81-0"
+      ],
+      "comment": "AGRIBALYSE 3.2 ships this exact spelling, `Kerosene` to air, with 64742-81-0, and in release 1.2.0 that row reaches EF 3.1's `Kerosine (petroleum), Hydrodesulfurized`. One vendor spelling should name one substance whichever list ships it, so this row takes the same number. #103 paired the name with `Kerosine (petroleum)`, 8008-20-6, the untreated distillate; the two flows carry the same factors in this compartment, so the choice moves no score, and the number AGRIBALYSE states is the evidence a list gives rather than one inferred from the name. Measured in release 1.2.0 (run 20261125T1721007573540000): the row reaches a flow the list made itself, `bafu algorithm addition`, with no registry number and no factors, in emissions to air, high population density, beside `Kerosine (petroleum), Hydrodesulfurized`, which carries 4. (#103, #488)"
+    },
+    {
+      "match": {
+        "name": "Chrysotile"
+      },
+      "field": "cas_numbers",
+      "original_value": null,
+      "new_value": [
+        "12001-29-5"
+      ],
+      "comment": "Chrysotile is white asbestos. EF 3.1 publishes `Asbestos (white)` under 12001-29-5 and ships `Chrysotile` among its synonyms; ecoinvent's own `Chrysotile` row carries the same number and reaches it, and PubChem's record for 12001-29-5 (CID 25477) lists `CHRYSOTILE ASBESTOS`. Measured in release 1.2.0 (run 20261125T1721007573540000): the row reaches a flow the list made itself, `bafu algorithm addition`, with no registry number and no factors, in resources, in ground, beside the `Asbestos (white)` that carries 2. Expectation 0396 states this row as pending: no parser reads a mineral name, so only a stated number reaches it. (#103, #488)"
+    },
+    {
+      "match": {
+        "name": "Ethane, 1,1,2-trifluoro-, HFC-143"
+      },
+      "field": "cas_numbers",
+      "original_value": null,
+      "new_value": [
+        "430-66-0"
+      ],
+      "comment": "HFC-143 is 1,1,2-trifluoroethane, 430-66-0. AGRIBALYSE 3.2 and Stepwise 2006 ship this exact spelling with that number, and in release 1.2.0 both rows reach EF 3.1's `1,1,2-Trifluoroethane`; PubChem's record for 430-66-0 (CID 9890) lists `HFC-143`. Not the 1,1,1-isomer, HFC-143a, 420-46-2, which the list publishes separately. Measured in release 1.2.0 (run 20261125T1721007573540000): the row reaches a flow the list made itself, `bafu algorithm addition`, with no registry number; it carries GreenDelta's two climate factors and none of EF's, so under this list's own EF 3.1 climate change the row scores nothing, while `1,1,2-Trifluoroethane` carries 6 in emissions to air, unspecified. Not among #103's names. (#488)"
+    },
+    {
+      "match": {
+        "name": "Propane, 1,1,1,3,3-pentafluoro-, HFC-245fa"
+      },
+      "field": "cas_numbers",
+      "original_value": null,
+      "new_value": [
+        "460-73-1"
+      ],
+      "comment": "HFC-245fa is 1,1,1,3,3-pentafluoropropane; EF 3.1 publishes it under 460-73-1. AGRIBALYSE 3.2 and Stepwise 2006 ship this exact spelling with that number and reach it in release 1.2.0, and PubChem's record for 460-73-1 (CID 68030) lists `HFC-245fa`. Not one of the three other pentafluoropropanes ef-3.1.md numbers (`HFC-245cb`, `-ea`, `-eb`): the row names the 1,1,1,3,3 positions. Measured in release 1.2.0 (run 20261125T1721007573540000): the row reaches a flow the list made itself, `bafu algorithm addition`, with no registry number and no factors, beside the `1,1,1,3,3-pentafluoropropane` that carries 14 in emissions to air, unspecified, climate change among them. Not among #103's names. (#488)"
+    },
+    {
+      "match": {
+        "name": "Octene (mixture of isomers)"
+      },
+      "field": "cas_numbers",
+      "original_value": null,
+      "new_value": [
+        "25377-83-7"
+      ],
+      "comment": "25377-83-7 is octene with the position of the double bond unstated, the isomer mixture the row's own name describes; EF 3.1 publishes it as `Octene`, and EF's own record lists `octene (mixture of isomers)`, this spelling, among its synonyms. Not 1-octene, 111-66-0, although PubChem files 25377-83-7 under 1-octene's compound record; the list keeps the two apart, and the row says mixture. Measured in release 1.2.0 (run 20261125T1721007573540000): the row reaches a flow the list made itself, `bafu algorithm addition`, with no registry number and no factors, beside the `Octene` that carries 12 in emissions to air, unspecified. Not among #103's names. (#488)"
     },
     {
       "match": {

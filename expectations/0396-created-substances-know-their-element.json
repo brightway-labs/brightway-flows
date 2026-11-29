@@ -117,14 +117,13 @@
       "subject": {
         "kind": "source_row",
         "list": "bafu",
-        "name": "N-octane"
+        "uuid": "f007b217-fe68-5dcc-892d-f929e54967e6"
       },
       "expect": {
         "outcome": "matched",
         "basis": "cas"
       },
-      "comment": "`created` on the build of 5f77d7b4de1f: BAFU row f007b217 ships no registry number, the matcher had only the name, and it minted an empty substance. ChEBI and PubChem both know `n-octane` as 111-65-9, which exactly one substance in the list carries -- `Octane`, fo-42175612fb15f8a2. Pending, and deliberately not fixed by taking that number: a build of the branch that did showed the reference data cannot be read this way, because its name indexes carry trade names. `Granite` resolved to 219714-96-2 and BAFU's granite matched Penoxsulam, which is the exact pairing the merge's label narrowing exists to prevent. The route that would reach this row is a lookup restricted to a ChEBI or PubChem record's primary name, and it needs a measurement of its own. The basis is claimed as well as the outcome because reaching `Octane` by name instead is the weaker evidence #103 is about, and this claim should not pass for that reason.",
-      "pending": true
+      "comment": "`created` on the build of 5f77d7b4de1f: BAFU row f007b217 ships no registry number, the matcher had only the name, and it minted an empty substance. ChEBI and PubChem both know `n-octane` as 111-65-9, which exactly one substance in the list carries -- `Octane`, fo-42175612fb15f8a2. Pending, and deliberately not fixed by taking that number: a build of the branch that did showed the reference data cannot be read this way, because its name indexes carry trade names. `Granite` resolved to 219714-96-2 and BAFU's granite matched Penoxsulam, which is the exact pairing the merge's label narrowing exists to prevent. The route that would reach this row is a lookup restricted to a ChEBI or PubChem record's primary name, and it needs a measurement of its own. The basis is claimed as well as the outcome because reaching `Octane` by name instead is the weaker evidence #103 is about, and this claim should not pass for that reason.\n\n**Made true by #488, by the other route: a person states the number on this one row** in `bafu-2026-v1-manual-fixes.json`, rather than the reference data being read for every row without one. The row arrives on 111-65-9 with `basis=cas`. **Named by uuid since then**, for the reason `0396-a-stated-charge-is-published` gives: `merge_outcomes` records the harmonised name, which becomes `Octane` once the row matches, so the selector `name: N-octane` reported `unresolved` on the build that fixed it."
     },
     {
       "id": "0396-bafu-chrysotile-reaches-the-asbestos-the-list-has",
@@ -139,8 +138,7 @@
         "outcome": "matched",
         "basis": "cas"
       },
-      "comment": "`created` on the build of 5f77d7b4de1f, as fo-120accc5d30d8247, while ecoinvent's `Chrysotile` row carries 12001-29-5 and matched `Asbestos (white)`, fo-63d747e8b6b07701, three rows away. Stated beside the octane claim because the two are found by different names: `n-octane` is a systematic name a structure parser could also have read, and `Chrysotile` is a mineral name no parser will ever read. Only a registry lookup reaches this one -- and BAFU never gives the name a number on any of its own rows, so the step that closed #26 cannot either. Pending for the same reason as the octane claim.",
-      "pending": true
+      "comment": "`created` on the build of 5f77d7b4de1f, as fo-120accc5d30d8247, while ecoinvent's `Chrysotile` row carries 12001-29-5 and matched `Asbestos (white)`, fo-63d747e8b6b07701, three rows away. Stated beside the octane claim because the two are found by different names: `n-octane` is a systematic name a structure parser could also have read, and `Chrysotile` is a mineral name no parser will ever read. Only a registry lookup reaches this one -- and BAFU never gives the name a number on any of its own rows, so the step that closed #26 cannot either. Pending for the same reason as the octane claim.\n\n**Made true by #488** the same way as the octane claim: the number is stated on this row by hand, and the row reaches `Asbestos (white)` on 12001-29-5."
     }
   ]
 }
