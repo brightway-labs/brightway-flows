@@ -53,6 +53,17 @@
       <a href="{{ url_for('docs.page') }}">Docs</a>{% if group %} / {{ group.title }}{% endif %}
     </p>
 
+    {% if reported_findings %}
+    {# Only in an application started with a register: the findings
+       that name this page as their kind. #}
+    <div class="notice">
+      <p class="notice__title">Reported findings of this kind</p>
+      {% for finding in reported_findings %}
+      <p><a href="{{ url_for('reported.detail', finding_id=finding.id) }}">{{ finding.title }}</a></p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     {% if page.contents %}
     {# Closed by default: the contents are worth having on a page of five
        hundred lines and are in the way on one of thirty.  Below 1200px only --

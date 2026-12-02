@@ -529,6 +529,79 @@ The files are read from the checkout the application runs from. An installed
 package has none, and says where it looked; `BRIGHTWAY_FLOWS_EXPECTATIONS_DIR`
 points it at a copy.
 
+### Reported findings
+
+An expectations file is written once somebody knows what to expect. A user of
+the list usually has something earlier: rows of one source list that reach a
+new flow although another list already publishes the substance, measured on a
+release, and not yet known to be this list's error rather than their own
+matching. Most of those end as theirs to fix.
+
+What they found stays with them. They keep a **register**, a JSON file in their
+own repository with the measurements it cites beside it, and start the
+application with its path in `BRIGHTWAY_FLOWS_REGISTERS` (several paths are
+separated as in `PATH`). Its findings then appear under `/reported/`, linked
+from **Expectations**, each with what was measured, whose it is to act on, and
+its evidence. This project ships no register, and without one the pages do not
+exist.
+
+A finding that turned out wrong is not deleted. It is marked withdrawn, with the
+reason and its dated history, because the next person to notice the same rows
+should find that the reading was tried. Who reported a finding is shown only
+where it was recorded, and is never filled in from whoever committed the code.
+
+Each finding can list the **evidence it still needs**: the row it rests on, the
+releases and compartments it holds for, the scientific basis, a reproducible
+measurement, who made and who checked a mapping, an independent reading, or a
+conflict between two sources that neither has settled. The list filters the
+register. A finding with nothing listed has not been declared complete; nobody
+has assessed it. A finding can also name the page of [What we have
+found](../findings/index.md) for its kind, and that page then lists it.
+
+To make a finding reviewable, bring: the row exactly as the source list ships it,
+with its release, context and unit; the passage or method row that supports the
+correction, kept as a file with its digest; the command, revision and input
+hashes that reproduce the measurement; and the name of whoever read it besides
+you. A numerical match shows where a value came from, not that it applies: a
+factor that matches a row of the method's own worksheet still needs evidence
+that the amount it is applied to is the quantity the method expects.
+
+A register says two things about this list and no more: the issues a finding was
+raised as, and the expectations files that state what it expects. Whether that
+holds is read from the file. A measurement kept beside the register is shown
+only while it still has the digest recorded when it was cited.
+
+#### The register's format
+
+A register is one JSON object. A key the reader does not know is an error, as in
+`expectations/`, so a misspelling cannot hide a field.
+
+| Key | What it holds |
+|---|---|
+| `schema_version` | `1` |
+| `title` | Whose register it is and what it covers, shown as the heading. |
+| `findings` | The findings, below. |
+| `snapshots` | Optional. Files kept in a `sources/` directory beside the register: `id`, `title`, `filename`, `sha256`, `measured_on`, and optionally `origin_url`. |
+
+Each finding has `id` (lower case, digits and hyphens; unique across every
+register the application reads), `title`, `summary`, `detail`, `sources`,
+`reported_by` (or `null`), `reported_on`, `disposition` and `evidence`. Each
+piece of evidence is `{"label", "url"}` or `{"label", "snapshot"}`, never both,
+and a link must be `https://`. Optional keys: `issues`, `expectations` (file
+names without `.json`), `next_step`, `kinds` (pages of `docs/` such as
+`findings/units`), `evidence_needed` (any of `source-trace`, `scope`,
+`scientific-basis`, `reproduction`, `attribution`, `review`, `conflict`),
+`withdrawn` and `history` (each event `{"on", "what"}`, optionally `by` and
+`url`).
+
+`tests/fixtures/reported-findings/register.json` is a small example with one
+finding and one snapshot. To see the pages with it:
+
+```bash
+BRIGHTWAY_FLOWS_REGISTERS=tests/fixtures/reported-findings/register.json \
+    uv run brightway-flows webapp --local    # then open /reported/
+```
+
 ---
 
 ## Merge

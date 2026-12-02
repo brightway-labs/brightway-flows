@@ -15,6 +15,7 @@ from pathlib import Path
 from flask import Blueprint, abort, current_app, render_template, send_from_directory
 
 from brightway_flows.webapps.app import documentation
+from brightway_flows.webapps.app.queries import reported_findings as reported_queries
 
 blueprint = Blueprint("docs", __name__, url_prefix="/docs")
 
@@ -64,4 +65,9 @@ def page(page: str = ""):
         group=documentation.group_of(sections, document.slug),
         previous_page=previous_page,
         next_page=next_page,
+        # Empty unless the application was started with a register, which is
+        # also why this costs a page of documentation nothing.
+        reported_findings=reported_queries.load_registers(
+            current_app.config["CONSENSUS_REGISTERS"]
+        ).describing(document.slug),
     )

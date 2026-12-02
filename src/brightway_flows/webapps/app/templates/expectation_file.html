@@ -34,6 +34,14 @@
     </dd>
     <dt>Graded against</dt>
     <dd>{{ s.recorded_build(recorded) }}</dd>
+    {% if reported %}
+    <dt>Reported as</dt>
+    <dd>
+      {% for finding in reported %}
+      <div><a href="{{ url_for('reported.detail', finding_id=finding.id) }}">{{ finding.title }}</a></div>
+      {% endfor %}
+    </dd>
+    {% endif %}
   </dl>
 </section>
 

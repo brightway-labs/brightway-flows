@@ -22,6 +22,14 @@
     does it.
   </p>
   <p class="page__lede muted">{{ s.recorded_build(recorded) }}</p>
+  {% if registers %}
+  <p>
+    This application was also started with registers of what users of the list
+    found, not all of which has become an expectation here:
+    {% set count = registers.findings | length %}
+    <a href="{{ url_for('reported.index') }}">{{ count }} reported finding{{ "" if count == 1 else "s" }} →</a>
+  </p>
+  {% endif %}
 </header>
 
 <form class="filters" method="get" action="{{ url_for('expectations.index') }}">

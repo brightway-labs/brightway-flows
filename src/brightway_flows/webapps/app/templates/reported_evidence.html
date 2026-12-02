@@ -1,0 +1,59 @@
+{#
+  A snapshot, as text with its line numbers.
+
+  Reached only after its digest was checked.  Lines are numbered because a
+  finding cites a row of a measurement, and "line 212" is what a reader can follow.
+#}
+{% extends "layout.html" %}
+{% set page_title = snapshot.title %}
+{% set active_section = "expectations" %}
+
+{% block content %}
+<header class="page__header">
+  <p class="muted">
+    <a href="{{ url_for('expectations.index') }}">Expectations</a> /
+    <a href="{{ url_for('reported.index') }}">Reported findings</a> / Evidence
+  </p>
+  <h1>{{ snapshot.title }}</h1>
+  <p class="page__lede muted">
+    Measured on {{ snapshot.measured_on }}. The file has the digest recorded
+    when it was cited.
+  </p>
+</header>
+
+<section class="section">
+  <dl class="facts">
+    <dt>File</dt>
+    <dd>
+      <a class="mono" href="{{ url_for('reported.snapshot', snapshot_id=snapshot.id, download=1) }}">{{ snapshot.filename }}</a>
+      <span class="muted">— {{ total | thousands }} lines</span>
+    </dd>
+    <dt>SHA-256</dt>
+    <dd class="mono">{{ snapshot.sha256 }}</dd>
+    {% if snapshot.origin_url %}
+    <dt>Read from</dt>
+    <dd><a href="{{ snapshot.origin_url }}" rel="noopener">{{ snapshot.origin_url }}</a></dd>
+    {% endif %}
+  </dl>
+</section>
+
+<nav class="pager" aria-label="Lines">
+  <span class="muted">
+    Lines {{ first | thousands }}–{{ (first + lines | length - 1) | thousands }}
+    of {{ total | thousands }}
+  </span>
+  <span class="pager__links">
+    {% if first > 1 %}
+    <a class="button" rel="prev" href="{{ url_for('reported.snapshot', snapshot_id=snapshot.id, line=[first - size, 1] | max) }}">Previous</a>
+    {% endif %}
+    {% if first + size <= total %}
+    <a class="button" rel="next" href="{{ url_for('reported.snapshot', snapshot_id=snapshot.id, line=first + size) }}">Next</a>
+    {% endif %}
+  </span>
+</nav>
+
+{# One `pre`, with the number in front of each line, so a copied passage keeps
+   the numbers a finding cites it by. #}
+<pre class="json">{% for number, line in lines %}<span class="muted" id="L{{ number }}">{{ "%6d" | format(number) }}</span>  {{ line }}
+{% endfor %}</pre>
+{% endblock %}
