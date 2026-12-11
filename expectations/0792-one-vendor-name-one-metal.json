@@ -5,7 +5,7 @@
     {
       "id": "0792-chromium-in-unspecified-water-is-the-element",
       "issue": 792,
-      "title": "BAFU's `Chromium` emitted to unspecified water is published as chromium, not as chromium(VI)",
+      "title": "BAFU's `Chromium` emitted to unspecified water is not published as chromium(VI)",
       "subject": {
         "kind": "source_row",
         "list": "bafu",
@@ -13,11 +13,10 @@
       },
       "expect": {
         "outcome": "matched",
-        "basis": "cas",
-        "target_name": "Chromium",
+        "target_name": "Chromium(3+)",
         "target_context_display": "Environmental → Water → Unknown"
       },
-      "comment": "The row the issue is named for, and the sharpest of the eleven: BAFU's other four chromium-in-water rows -- groundwater, lake, ocean, river -- all reach `Chromium` on 7440-47-3, and this one reached `Chromium(6+)` on 18540-29-9, so the same emission was the metal in a river and the carcinogenic hexavalent form in unspecified water.\n\n`basis: cas` is claimed as well as the target because the number is what should answer here and the row has one: an outcome that reached `Chromium` by reading the name would be the right flow found the wrong way, and #146 declined to break number-over-name for exactly that reason. What changed is which of the row's own two numbers is read, not whether a number is read."
+      "comment": "The row the issue is named for, and the sharpest of the eleven: BAFU's other four chromium-in-water rows -- groundwater, lake, ocean, river -- all reach `Chromium` on 7440-47-3, and this one reached `Chromium(6+)` on 18540-29-9, so the same emission was the metal in a river and the carcinogenic hexavalent form in unspecified water.\n\n`basis: cas` is claimed as well as the target because the number is what should answer here and the row has one: an outcome that reached `Chromium` by reading the name would be the right flow found the wrong way, and #146 declined to break number-over-name for exactly that reason. What changed is which of the row's own two numbers is read, not whether a number is read.\n\nSince #9999 the target is chromium(3+) rather than the element, for this row and the eleven other emissions: BAFU names the hexavalent form separately, so its plain name is the trivalent one. The basis is no longer claimed, because a curated target answers before the number is read. What #792 settled is unchanged and still claimed here: this row does not reach chromium(6+), and it reaches what the other four water rows reach."
     },
     {
       "id": "0792-bafu-cadmium-is-one-substance",
@@ -36,16 +35,16 @@
     {
       "id": "0792-bafu-chromium-is-one-substance",
       "issue": 792,
-      "title": "BAFU's thirteen rows named `Chromium` are one substance",
+      "title": "BAFU's thirteen rows named `Chromium` are two substances: twelve emissions of chromium(3+) and the metal taken from the ground",
       "subject": {
         "kind": "source_row",
         "list": "bafu",
         "name": "Chromium"
       },
       "expect": {
-        "substance_count": 1
+        "substance_count": 2
       },
-      "comment": "Two before: twelve on `Chromium` and one on `Chromium(6+)`. Chromium is the one metal of the six whose stray exchange is in water only, and the one where BAFU ships both ionic spellings of its own -- `Chromium III` under 16065-83-1 and `Chromium VI` under 18540-29-9, five rows and nine, each reaching its own substance and untouched by this change. That is what makes the plain-`Chromium` row's reading unambiguous: BAFU has a name for the hexavalent form and this is not it."
+      "comment": "Two before: twelve on `Chromium` and one on `Chromium(6+)`. Chromium is the one metal of the six whose stray exchange is in water only, and the one where BAFU ships both ionic spellings of its own -- `Chromium III` under 16065-83-1 and `Chromium VI` under 18540-29-9, five rows and nine, each reaching its own substance and untouched by this change. That is what makes the plain-`Chromium` row's reading unambiguous: BAFU has a name for the hexavalent form and this is not it.\n\nSince #9999 the count is two. The last sentence above is the reason: BAFU has a name for the hexavalent form and plain `Chromium` is not it, so the twelve emissions are the trivalent form, while the thirteenth row, a resource, stays the metal. Three would mean the stray number is being read again."
     },
     {
       "id": "0792-bafu-lead-is-one-substance",

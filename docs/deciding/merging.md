@@ -92,12 +92,16 @@ rows, on 30 elements, are of that kind: 130 emissions to air, 105 to soil and
 later release spells differently still follow the newer spelling: `Cadmium,
 ion` above, and `Aluminium, in ground`, which is `Aluminium` from 3.9.1 on.
 
-One curated correspondence does link the element to an ion. ecoinvent 3.8's
+Two curated correspondences do link the element to an ion. ecoinvent 3.8's
 nine `Chromium` rows to air and soil, 7440-47-3, reach chromium(3+) on an
 override in `ecoinvent-match-overrides.json`. 3.8 also shipped a separate
 `Chromium VI` in each of those nine places, so its unspeciated chromium meant
 the trivalent kind ([#45](https://github.com/brightway-labs/brightway-flows/issues/45)).
-That is a recorded reason, and the ruling leaves it standing.
+BAFU 2026 v1's twelve `Chromium` emission rows, under the same number and also
+beside a `Chromium VI` of their own, reach chromium(3+) for the same reason, on
+overrides in `bafu-2026-v1-match-overrides.json`
+([#9999](https://github.com/brightway-labs/brightway-flows/issues/9999)).
+Those are recorded reasons, and the ruling leaves them standing.
 
 **A split the ruling makes is not reported as a conflict.** After every list is
 merged, the build looks for an identifier two releases placed on different
