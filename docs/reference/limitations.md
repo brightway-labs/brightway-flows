@@ -669,12 +669,14 @@ deleting them restores the published tables' target.
 BAFU 2026 v1 is read the same way since
 [#9999](https://github.com/brightway-labs/brightway-flows/issues/9999): its twelve
 plain `Chromium` emission rows to air, soil and water, beside its own
-`Chromium VI`, reach `chromium (iii)`. Two things weaken that reading for BAFU
-and not for ecoinvent 3.8. BAFU also ships a `Chromium III`, in five
-compartments and 15 of its 11,947 datasets, and 8 of those report all three, so
-there the plain row is chromium whose form nobody stated. And it has no
-`Chromium VI` row to the stratosphere, to a lake, or to agricultural or
-industrial soil, so hexavalent chromium released there, if any, is counted as
+`Chromium VI`, reach `chromium (iii)`. Three things weaken that reading. Naming
+the hexavalent form is not enough by itself: EF 3.1 and Stepwise ship all three
+names too, and their plain rows stay the element. BAFU also ships a
+`Chromium III`, in five compartments and 15 of its 11,947 datasets; 8 of those
+report all three names, and one has plain and trivalent chromium in the same
+compartment, so there the plain row is chromium whose form nobody stated. And
+BAFU has no `Chromium VI` row to the stratosphere, to a lake, or to agricultural
+or industrial soil, so hexavalent chromium released there, if any, is counted as
 trivalent. The twelve rows are in
 `src/brightway_flows/data/bafu-2026-v1-match-overrides.json`.
 

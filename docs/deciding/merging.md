@@ -97,9 +97,9 @@ nine `Chromium` rows to air and soil, 7440-47-3, reach chromium(3+) on an
 override in `ecoinvent-match-overrides.json`. 3.8 also shipped a separate
 `Chromium VI` in each of those nine places, so its unspeciated chromium meant
 the trivalent kind ([#45](https://github.com/brightway-labs/brightway-flows/issues/45)).
-BAFU 2026 v1's twelve `Chromium` emission rows, under the same number and also
-beside a `Chromium VI` of their own, reach chromium(3+) for the same reason, on
-overrides in `bafu-2026-v1-match-overrides.json`
+BAFU 2026 v1's twelve `Chromium` emission rows, also beside a `Chromium VI`,
+reach chromium(3+) on overrides in `bafu-2026-v1-match-overrides.json`, because
+they come from ecoinvent and mean what its rows mean
 ([#9999](https://github.com/brightway-labs/brightway-flows/issues/9999)).
 Those are recorded reasons, and the ruling leaves them standing.
 
