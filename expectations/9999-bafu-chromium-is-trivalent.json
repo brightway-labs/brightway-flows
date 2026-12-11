@@ -35,6 +35,22 @@
       "comment": "EF has no river, so the curated row names EF's fresh-water flow for the substance it carries. The compartment is claimed as well because the row must keep its own water body: landing on fresh water would be the right substance in the wrong place."
     },
     {
+      "id": "9999-bafu-chromium-to-groundwater-stays-in-groundwater",
+      "issue": 9999,
+      "title": "BAFU's `Chromium` emitted to groundwater is published as chromium(3+), in groundwater",
+      "subject": {
+        "kind": "source_row",
+        "list": "bafu",
+        "uuid": "9aa9ffda-712e-58c5-8ade-01a940e6d693"
+      },
+      "expect": {
+        "outcome": "matched",
+        "target_name": "Chromium(3+)",
+        "target_context_display": "Environmental → Water → Unconfined aquifer"
+      },
+      "comment": "Every list's groundwater emissions are published in groundwater, unscored (#77), and this row must be no exception. Written after the build of fedddf5, on which it fails: the curated row named EF's unspecified-water flow, which leaves the water body open, so the merge published the row there with four factors. Naming EF's fresh-water flow, as for river and lake, keeps the row's own compartment."
+    },
+    {
       "id": "9999-bafu-chromium-to-agricultural-soil-is-trivalent",
       "issue": 9999,
       "title": "BAFU's `Chromium` emitted to agricultural soil is published as chromium(3+)",

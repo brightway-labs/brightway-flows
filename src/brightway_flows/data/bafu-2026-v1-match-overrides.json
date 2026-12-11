@@ -409,14 +409,14 @@
         "emissions to water",
         "groundwater"
       ],
-      "target_uuid": "4d9a8790-3ddd-11dd-8fd2-0050c2490048",
+      "target_uuid": "4d9a8790-3ddd-11dd-8fd0-0050c2490048",
       "target_name": "chromium (iii)",
       "target_context": [
         "Emissions",
         "Emissions to water",
-        "Emissions to water, unspecified"
+        "Emissions to fresh water"
       ],
-      "comment": "The emissions to water / groundwater member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has no groundwater: its unspecified-water flow is named here for the substance it carries, and the row keeps its own water body (#84, #85). (#9999)"
+      "comment": "The emissions to water / groundwater member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has no groundwater. As for ecoinvent's `water / ground-` rows, EF's fresh-water flow is named here for the substance only, and the release stays in groundwater, unscored, like every other groundwater emission (#77). (#9999)"
     },
     {
       "source_uuid": "ed71054f-a000-56fa-88b3-27a8ff069d24",
