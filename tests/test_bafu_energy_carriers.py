@@ -237,6 +237,25 @@ HYDROCARBON_ROWS = {
     "83944839-e21a-5c7d-92c0-70ee8dbc60a4",
 }
 
+#: BAFU's twelve plain `Chromium` emission rows, which take chromium(3+) as a
+#: curated target (#9999).  Enumerated here for the same reason as the
+#: hydrocarbons; the rows themselves are tested in
+#: `test_bafu_chromium_is_trivalent.py`.
+CHROMIUM_ROWS = {
+    "2f703671-642c-5372-beb9-8ee1d6536738",
+    "2498b778-8cc5-5dbc-8389-f4fe55583a9c",
+    "58e97061-1dc4-5db3-86ed-6f0af1cfbb3c",
+    "ab2e6330-fb48-5f7f-b24a-b599c6cb6a48",
+    "d8478524-9142-5df8-8995-d8f54992d30e",
+    "a123dd4a-d72f-5afd-85eb-54db420a4122",
+    "d8a9c023-4471-52c5-b5ca-ee417a3f6fba",
+    "9aa9ffda-712e-58c5-8ade-01a940e6d693",
+    "ed71054f-a000-56fa-88b3-27a8ff069d24",
+    "c1387dba-9740-5f43-9a73-a4a989adf3c0",
+    "f74c6254-621f-5410-92e7-89136f8df81d",
+    "2516d6e7-cccb-5d0e-bd0e-4d9e9e1fb644",
+}
+
 #: The unit each row is stated in.  Gas is by volume in two spellings, everything
 #: else by mass, and a statement per another kind of unit does not answer for
 #: the row: `factor_between` scales the row's unit onto the statement's
@@ -270,7 +289,7 @@ class OverrideFileTestCase(unittest.TestCase):
             set(self.by_source),
             set(ENERGY_ROWS) | set(MASS_ROWS) | set(NOT_A_CARRIER)
             | set(DENSITY_ROWS) | set(CARBON_DIOXIDE_ROWS) | ORE_ROWS
-            | HYDROCARBON_ROWS,
+            | HYDROCARBON_ROWS | CHROMIUM_ROWS,
         )
 
     def test_the_statements_file_states_exactly_the_rows_that_cross(self):
@@ -460,7 +479,7 @@ class ManifestTestCase(unittest.TestCase):
         expected = (
             set(ENERGY_ROWS) | set(MASS_ROWS) | set(NOT_A_CARRIER)
             | set(DENSITY_ROWS) | set(CARBON_DIOXIDE_ROWS) | ORE_ROWS
-            | HYDROCARBON_ROWS
+            | HYDROCARBON_ROWS | CHROMIUM_ROWS
         )
         self.assertEqual(len(rows), len(expected))
         self.assertEqual({row["source"]["uuid"] for row in rows}, expected)

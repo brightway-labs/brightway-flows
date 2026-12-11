@@ -1,8 +1,10 @@
 """BAFU's plain `Chromium` emissions are chromium(3+) (#9999).
 
-BAFU 2026 v1 ships `Chromium VI` as a flow of its own in air, water and soil, so
-the chromium it calls plain `Chromium` is the rest, which is the trivalent form.
-#45 recorded the same reading for ecoinvent 3.8. Twelve curated targets say so.
+BAFU 2026 v1 ships `Chromium VI` as a flow of its own in air, water and soil,
+and its rows come from ecoinvent: where a BAFU dataset has an ecoinvent 3.6
+twin, its plain chromium is the amount ecoinvent states on the flow it now calls
+`Chromium III`. #45 recorded the same reading for ecoinvent 3.8's rows. Twelve
+curated targets say so; each row keeps its own compartment.
 """
 
 import json
