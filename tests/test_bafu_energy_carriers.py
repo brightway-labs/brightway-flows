@@ -238,7 +238,7 @@ HYDROCARBON_ROWS = {
 }
 
 #: BAFU's twelve plain `Chromium` emission rows, which take chromium(3+) as a
-#: curated target (#9999).  Enumerated here for the same reason as the
+#: curated target (#491).  Enumerated here for the same reason as the
 #: hydrocarbons; the rows themselves are tested in
 #: `test_bafu_chromium_is_trivalent.py`.
 CHROMIUM_ROWS = {

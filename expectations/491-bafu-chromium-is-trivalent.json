@@ -3,8 +3,8 @@
   "description": "BAFU 2026 v1 ships twelve plain `Chromium` emission rows -- four to air, three to soil, five to water -- and ten `Chromium VI` rows beside them. On main the twelve reach the element, and EF 3.1 gives its unspeciated `chromium` exactly the factors it gives `chromium (vi)`, so they score as hexavalent.\n\nThey are read here as chromium(3+), as ecoinvent 3.8's nine plain rows to air and soil have been since #45: BAFU names the hexavalent form separately, and its rows come from ecoinvent, where the plain name beside a `Chromium VI` means the trivalent form. The amounts confirm that: of 678 cases where a BAFU dataset has a twin in ecoinvent 3.6, recognised by the ratios of nickel, lead and zinc to the same medium, plain chromium is in 677 the amount ecoinvent states on the flow it now calls `Chromium III`. Naming the hexavalent form is not enough by itself. EF 3.1 and Stepwise ship all three names as well, and their plain rows stay the element.\n\nThis moves published numbers, downwards, for every BAFU dataset that emits plain chromium: 1,676 of 11,947 emit it themselves.\n\nIt changes a reading this repository recorded. `0792-one-vendor-name-one-metal.json` and eleven fixes in `bafu-2026-v1-manual-fixes.json` say that BAFU means the element in all thirteen compartments. They were written to remove a stray 18540-29-9 that sent one row to chromium(6+), and that correction stands: the row still does not reach chromium(6+), and all twelve emissions still reach one substance.",
   "expectations": [
     {
-      "id": "9999-bafu-chromium-to-unspecified-air-is-trivalent",
-      "issue": 9999,
+      "id": "491-bafu-chromium-to-unspecified-air-is-trivalent",
+      "issue": 491,
       "title": "BAFU's `Chromium` emitted to unspecified air is published as chromium(3+)",
       "subject": {
         "kind": "source_row",
@@ -19,8 +19,8 @@
       "comment": "The row the argument is about in its plainest form. On main it reaches `Chromium` on 7440-47-3, whose EF 3.1 factors are `chromium (vi)`'s, while BAFU's own `Chromium VI` to the same compartment reaches `Chromium(6+)`: two rows BAFU keeps apart score the same."
     },
     {
-      "id": "9999-bafu-chromium-to-a-river-is-trivalent",
-      "issue": 9999,
+      "id": "491-bafu-chromium-to-a-river-is-trivalent",
+      "issue": 491,
       "title": "BAFU's `Chromium` emitted to a river is published as chromium(3+), in the river",
       "subject": {
         "kind": "source_row",
@@ -35,8 +35,8 @@
       "comment": "EF has no river, so the curated row names EF's fresh-water flow for the substance it carries. The compartment is claimed as well because the row must keep its own water body: landing on fresh water would be the right substance in the wrong place."
     },
     {
-      "id": "9999-bafu-chromium-to-groundwater-stays-in-groundwater",
-      "issue": 9999,
+      "id": "491-bafu-chromium-to-groundwater-stays-in-groundwater",
+      "issue": 491,
       "title": "BAFU's `Chromium` emitted to groundwater is published as chromium(3+), in groundwater",
       "subject": {
         "kind": "source_row",
@@ -51,8 +51,8 @@
       "comment": "Every list's groundwater emissions are published in groundwater, unscored (#77), and this row must be no exception. Written after the build of fedddf5, on which it fails: the curated row named EF's unspecified-water flow, which leaves the water body open, so the merge published the row there with four factors. Naming EF's fresh-water flow, as for river and lake, keeps the row's own compartment."
     },
     {
-      "id": "9999-bafu-chromium-to-agricultural-soil-is-trivalent",
-      "issue": 9999,
+      "id": "491-bafu-chromium-to-agricultural-soil-is-trivalent",
+      "issue": 491,
       "title": "BAFU's `Chromium` emitted to agricultural soil is published as chromium(3+)",
       "subject": {
         "kind": "source_row",
@@ -67,8 +67,8 @@
       "comment": "The counterpart of ecoinvent's e7881581-21b3-4f5c-bd63-6b0684b5e712, which is `Chromium` in 3.8, `Chromium III` from 3.9.1, and chromium(3+) here since #45. BAFU has no `Chromium VI` row in this compartment, so the reading rests on the family rather than on a neighbour."
     },
     {
-      "id": "9999-bafu-chromium-from-the-ground-stays-the-metal",
-      "issue": 9999,
+      "id": "491-bafu-chromium-from-the-ground-stays-the-metal",
+      "issue": 491,
       "title": "BAFU's `Chromium` taken from the ground is still chromium the metal",
       "subject": {
         "kind": "source_row",
@@ -84,8 +84,8 @@
       "comment": "The half that must not move. The argument is about what an emission of chromium is made of; a resource is counted as the element, and EF's resource factor is on the element. This passes before the change as well, on purpose."
     },
     {
-      "id": "9999-bafu-chromium-vi-is-untouched",
-      "issue": 9999,
+      "id": "491-bafu-chromium-vi-is-untouched",
+      "issue": 491,
       "title": "BAFU's `Chromium VI` to unspecified air still reaches chromium(6+)",
       "subject": {
         "kind": "source_row",

@@ -100,7 +100,7 @@ the trivalent kind ([#45](https://github.com/brightway-labs/brightway-flows/issu
 BAFU 2026 v1's twelve `Chromium` emission rows, also beside a `Chromium VI`,
 reach chromium(3+) on overrides in `bafu-2026-v1-match-overrides.json`, because
 they come from ecoinvent and mean what its rows mean
-([#9999](https://github.com/brightway-labs/brightway-flows/issues/9999)).
+([#491](https://github.com/brightway-labs/brightway-flows/issues/491)).
 Those are recorded reasons, and the ruling leaves them standing.
 
 **A split the ruling makes is not reported as a conflict.** After every list is

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Curated targets for BAFU 2026 v1 flows. BAFU declares no correspondence table, so every row here is appended rather than rewritten -- `apply_match_overrides` appends an override whose source flow the table has no row for, which for a list with no table at all is every row. Targets are EF 3.1 elementary flow ids, because that is what the flow objects these reach are keyed on. `comment` is mandatory: each row asserts something no published table says, and the assertion needs its reasoning attached. Two groups. The first collapses BAFU's six `Energy, from X` rows onto the flows the list already publishes for them; none states a `conversion_factor`, and that is the finding rather than an omission, because EF 3.1 accounts fossil energy carriers by energy content and both sides of every pair are already MJ. The second collapses BAFU's mass rows for those same carriers onto those same flows, and every one of them does state a factor, because there the units really do cross from mass to energy. Each of those pairs is also listed in `unit-change-allowlist.json`: this file supplies the number, that file accepts the crossing. Every factor is the one this project already applies to ecoinvent's flow onto the same target, so that two source lists reaching one flow reach it by one conversion; where that value differs from the IPCC default the comment says so and says by how much. The two gas rows are by volume rather than mass, and BAFU's `Nm3` and `m3` spellings of natural gas take the same number because for natural gas the two units are the same quantity. BAFU's coal-mine off-gas is deliberately not here: #80 established that gas drawn off a coal seam is a different substance from natural gas, and both of BAFU's spellings of it are handled on main without an override. A third group, since #178, is not about energy at all: BAFU's five `Hydrocarbons, unspecified` rows, sent to EF's `hydrocarbons (unspecified)` because the two spellings differ by a comma and a pair of brackets, no row carries a registry number, and a synonym on EF's rows never reaches the merge's label index. Two of the five name EF's fresh-water flow for a lake and a river EF does not have; the merge keeps the row's own water body and mints the substance's flow there, which is what a curated target onto a compartment the row denies has meant since #84. A fourth group, since #9999, is BAFU's twelve plain `Chromium` emission rows, sent to EF's `chromium (iii)`: BAFU reports `Chromium VI` under its own name, and its rows come from ecoinvent, where #45 recorded the same reading. See `brightway_flows.match_overrides`.",
+  "description": "Curated targets for BAFU 2026 v1 flows. BAFU declares no correspondence table, so every row here is appended rather than rewritten -- `apply_match_overrides` appends an override whose source flow the table has no row for, which for a list with no table at all is every row. Targets are EF 3.1 elementary flow ids, because that is what the flow objects these reach are keyed on. `comment` is mandatory: each row asserts something no published table says, and the assertion needs its reasoning attached. Two groups. The first collapses BAFU's six `Energy, from X` rows onto the flows the list already publishes for them; none states a `conversion_factor`, and that is the finding rather than an omission, because EF 3.1 accounts fossil energy carriers by energy content and both sides of every pair are already MJ. The second collapses BAFU's mass rows for those same carriers onto those same flows, and every one of them does state a factor, because there the units really do cross from mass to energy. Each of those pairs is also listed in `unit-change-allowlist.json`: this file supplies the number, that file accepts the crossing. Every factor is the one this project already applies to ecoinvent's flow onto the same target, so that two source lists reaching one flow reach it by one conversion; where that value differs from the IPCC default the comment says so and says by how much. The two gas rows are by volume rather than mass, and BAFU's `Nm3` and `m3` spellings of natural gas take the same number because for natural gas the two units are the same quantity. BAFU's coal-mine off-gas is deliberately not here: #80 established that gas drawn off a coal seam is a different substance from natural gas, and both of BAFU's spellings of it are handled on main without an override. A third group, since #178, is not about energy at all: BAFU's five `Hydrocarbons, unspecified` rows, sent to EF's `hydrocarbons (unspecified)` because the two spellings differ by a comma and a pair of brackets, no row carries a registry number, and a synonym on EF's rows never reaches the merge's label index. Two of the five name EF's fresh-water flow for a lake and a river EF does not have; the merge keeps the row's own water body and mints the substance's flow there, which is what a curated target onto a compartment the row denies has meant since #84. A fourth group, since #491, is BAFU's twelve plain `Chromium` emission rows, sent to EF's `chromium (iii)`: BAFU reports `Chromium VI` under its own name, and its rows come from ecoinvent, where #45 recorded the same reading. See `brightway_flows.match_overrides`.",
   "overrides": [
     {
       "source_uuid": "3d3fcad0-110b-549b-9092-7d8cafc44fb4",
@@ -304,7 +304,7 @@
         "Emissions to air",
         "Emissions to urban air close to ground"
       ],
-      "comment": "BAFU's plain `Chromium` emissions are read as chromium(3+). BAFU ships hexavalent chromium as a flow of its own, `Chromium VI`, in ten compartments of air, water and soil, and its rows come from ecoinvent, whose own plain chromium beside a `Chromium VI` is trivalent: #45 recorded that for ecoinvent 3.8's nine rows to air and soil, which 3.9.1 renamed `Chromium III` under the same uuids, and ecoinvent's chromium to water already carried the trivalent number. The amounts confirm it. Where a BAFU dataset has a twin in ecoinvent 3.6, recognised by the ratios of nickel, lead and zinc to the same medium, BAFU's plain chromium is the amount ecoinvent states on its plain chromium to air (333 of 333) and soil (94 of 94) and on its trivalent `Chromium, ion` to water (250 of 251). In the one exception BAFU states the sum of ecoinvent's trivalent and hexavalent amounts. 1,676 of BAFU's 11,947 datasets emit plain chromium, and 1,148 of them report `Chromium VI` as well. Why it matters: EF 3.1 gives its unspeciated `chromium` exactly the factors it gives `chromium (vi)`, so on the element every one of these emissions scores as hexavalent. In air, unspecified, that is Human toxicity, cancer 7.8078e-05 where `chromium (iii)` has none, and Ecotoxicity, freshwater 4288.0 against 333.4. What speaks against it: naming the hexavalent form is not enough by itself, since EF 3.1 and Stepwise ship all three names too and their plain row stays the element; here it is the lineage that decides. BAFU also ships `Chromium III`, in five compartments and 15 datasets; 8 of those report all three names, and one has plain and trivalent chromium in the same compartment. BAFU has no `Chromium VI` row to the stratosphere, to a lake, or to agricultural or industrial soil. This is a curated target and not a corrected number: eight of the twelve rows ship 7440-47-3 alone, the row to unspecified water ships it beside a stray 18540-29-9 (#168), and the three rows to soil ship none. The `Chromium` row taken from the ground is the metal and is not here. (#9999)"
+      "comment": "BAFU's plain `Chromium` emissions are read as chromium(3+). BAFU ships hexavalent chromium as a flow of its own, `Chromium VI`, in ten compartments of air, water and soil, and its rows come from ecoinvent, whose own plain chromium beside a `Chromium VI` is trivalent: #45 recorded that for ecoinvent 3.8's nine rows to air and soil, which 3.9.1 renamed `Chromium III` under the same uuids, and ecoinvent's chromium to water already carried the trivalent number. The amounts confirm it. Where a BAFU dataset has a twin in ecoinvent 3.6, recognised by the ratios of nickel, lead and zinc to the same medium, BAFU's plain chromium is the amount ecoinvent states on its plain chromium to air (333 of 333) and soil (94 of 94) and on its trivalent `Chromium, ion` to water (250 of 251). In the one exception BAFU states the sum of ecoinvent's trivalent and hexavalent amounts. 1,676 of BAFU's 11,947 datasets emit plain chromium, and 1,148 of them report `Chromium VI` as well. Why it matters: EF 3.1 gives its unspeciated `chromium` exactly the factors it gives `chromium (vi)`, so on the element every one of these emissions scores as hexavalent. In air, unspecified, that is Human toxicity, cancer 7.8078e-05 where `chromium (iii)` has none, and Ecotoxicity, freshwater 4288.0 against 333.4. What speaks against it: naming the hexavalent form is not enough by itself, since EF 3.1 and Stepwise ship all three names too and their plain row stays the element; here it is the lineage that decides. BAFU also ships `Chromium III`, in five compartments and 15 datasets; 8 of those report all three names, and one has plain and trivalent chromium in the same compartment. BAFU has no `Chromium VI` row to the stratosphere, to a lake, or to agricultural or industrial soil. This is a curated target and not a corrected number: eight of the twelve rows ship 7440-47-3 alone, the row to unspecified water ships it beside a stray 18540-29-9 (#168), and the three rows to soil ship none. The `Chromium` row taken from the ground is the metal and is not here. (#491)"
     },
     {
       "source_uuid": "2498b778-8cc5-5dbc-8389-f4fe55583a9c",
@@ -320,7 +320,7 @@
         "Emissions to air",
         "Emissions to non-urban air or from high stacks"
       ],
-      "comment": "The emissions to air / low. pop. member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#9999)"
+      "comment": "The emissions to air / low. pop. member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#491)"
     },
     {
       "source_uuid": "58e97061-1dc4-5db3-86ed-6f0af1cfbb3c",
@@ -336,7 +336,7 @@
         "Emissions to air",
         "Emissions to lower stratosphere and upper troposphere"
       ],
-      "comment": "The emissions to air / stratosphere + troposphere member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#9999)"
+      "comment": "The emissions to air / stratosphere + troposphere member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#491)"
     },
     {
       "source_uuid": "ab2e6330-fb48-5f7f-b24a-b599c6cb6a48",
@@ -352,7 +352,7 @@
         "Emissions to air",
         "Emissions to air, unspecified"
       ],
-      "comment": "The emissions to air / unspecified member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#9999)"
+      "comment": "The emissions to air / unspecified member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#491)"
     },
     {
       "source_uuid": "d8478524-9142-5df8-8995-d8f54992d30e",
@@ -368,7 +368,7 @@
         "Emissions to soil",
         "Emissions to agricultural soil"
       ],
-      "comment": "The emissions to soil / agricultural member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#9999)"
+      "comment": "The emissions to soil / agricultural member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#491)"
     },
     {
       "source_uuid": "a123dd4a-d72f-5afd-85eb-54db420a4122",
@@ -384,7 +384,7 @@
         "Emissions to soil",
         "Emissions to non-agricultural soil"
       ],
-      "comment": "The emissions to soil / industrial member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has non-agricultural soil rather than industrial: its flow is named here for the substance it carries, and the row keeps its own compartment, as BAFU's `Chromium III` row to industrial soil does. (#9999)"
+      "comment": "The emissions to soil / industrial member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has non-agricultural soil rather than industrial: its flow is named here for the substance it carries, and the row keeps its own compartment, as BAFU's `Chromium III` row to industrial soil does. (#491)"
     },
     {
       "source_uuid": "d8a9c023-4471-52c5-b5ca-ee417a3f6fba",
@@ -400,7 +400,7 @@
         "Emissions to soil",
         "Emissions to soil, unspecified"
       ],
-      "comment": "The emissions to soil / unspecified member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#9999)"
+      "comment": "The emissions to soil / unspecified member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#491)"
     },
     {
       "source_uuid": "9aa9ffda-712e-58c5-8ade-01a940e6d693",
@@ -416,7 +416,7 @@
         "Emissions to water",
         "Emissions to fresh water"
       ],
-      "comment": "The emissions to water / groundwater member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has no groundwater. As for ecoinvent's `water / ground-` rows, EF's fresh-water flow is named here for the substance only, and the release stays in groundwater, unscored, like every other groundwater emission (#77). (#9999)"
+      "comment": "The emissions to water / groundwater member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has no groundwater. As for ecoinvent's `water / ground-` rows, EF's fresh-water flow is named here for the substance only, and the release stays in groundwater, unscored, like every other groundwater emission (#77). (#491)"
     },
     {
       "source_uuid": "ed71054f-a000-56fa-88b3-27a8ff069d24",
@@ -432,7 +432,7 @@
         "Emissions to water",
         "Emissions to fresh water"
       ],
-      "comment": "The emissions to water / lake member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has no lake: its fresh-water flow is named here for the substance it carries, and the merge keeps the row's own water body (#84, #85). (#9999)"
+      "comment": "The emissions to water / lake member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has no lake: its fresh-water flow is named here for the substance it carries, and the merge keeps the row's own water body (#84, #85). (#491)"
     },
     {
       "source_uuid": "c1387dba-9740-5f43-9a73-a4a989adf3c0",
@@ -448,7 +448,7 @@
         "Emissions to water",
         "Emissions to sea water"
       ],
-      "comment": "The emissions to water / ocean member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#9999)"
+      "comment": "The emissions to water / ocean member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#491)"
     },
     {
       "source_uuid": "f74c6254-621f-5410-92e7-89136f8df81d",
@@ -464,7 +464,7 @@
         "Emissions to water",
         "Emissions to fresh water"
       ],
-      "comment": "The emissions to water / river member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has no river: its fresh-water flow is named here for the substance it carries, and the merge keeps the row's own water body (#84, #85). (#9999)"
+      "comment": "The emissions to water / river member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. EF has no river: its fresh-water flow is named here for the substance it carries, and the merge keeps the row's own water body (#84, #85). (#491)"
     },
     {
       "source_uuid": "2516d6e7-cccb-5d0e-bd0e-4d9e9e1fb644",
@@ -480,7 +480,7 @@
         "Emissions to water",
         "Emissions to water, unspecified"
       ],
-      "comment": "The emissions to water / unspecified member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#9999)"
+      "comment": "The emissions to water / unspecified member of the same family, and the same argument: BAFU names the hexavalent form separately and its rows come from ecoinvent, where the plain name beside it means the trivalent form; EF 3.1's unspeciated `chromium` carries `chromium (vi)`'s factors. (#491)"
     }
   ]
 }

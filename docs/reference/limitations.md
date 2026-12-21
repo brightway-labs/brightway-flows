@@ -667,7 +667,7 @@ rows are in `src/brightway_flows/data/ecoinvent-match-overrides.json` and
 deleting them restores the published tables' target.
 
 BAFU 2026 v1 is read the same way since
-[#9999](https://github.com/brightway-labs/brightway-flows/issues/9999): its twelve
+[#491](https://github.com/brightway-labs/brightway-flows/issues/491): its twelve
 plain `Chromium` emission rows to air, soil and water, beside its own
 `Chromium VI`, reach `chromium (iii)`. Three things weaken that reading. Naming
 the hexavalent form is not enough by itself: EF 3.1 and Stepwise ship all three

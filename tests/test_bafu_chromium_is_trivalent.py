@@ -1,4 +1,4 @@
-"""BAFU's plain `Chromium` emissions are chromium(3+) (#9999).
+"""BAFU's plain `Chromium` emissions are chromium(3+) (#491).
 
 BAFU 2026 v1 ships `Chromium VI` as a flow of its own in air, water and soil,
 and its rows come from ecoinvent: where a BAFU dataset has an ecoinvent 3.6
